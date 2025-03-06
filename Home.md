@@ -86,32 +86,39 @@ Caption: Table four shows the four different ways to find the amplitude and freq
 # Discussion
 **Q1** 
 - **a.** *What is the value of your delay now?*
- Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
+ 
+Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
 
 - **b.** *What field may this "persistence of vision" play a greater role in?*
-  this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
+  
+this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
 
 **Q2**
 - **a.** *What is the difference between analog and a digital signal*
- The true difference between the two is that analog is an infinite number of values within a range and is great for real world processes such as temperature, sound and light. meanwhile digital signals are discrete, meaning they represent information using finite sets of values such as 0s and 1s. Digital signals are mostly used in computers and communication systems.
+ 
+The true difference between the two is that analog is an infinite number of values within a range and is great for real world processes such as temperature, sound and light. meanwhile digital signals are discrete, meaning they represent information using finite sets of values such as 0s and 1s. Digital signals are mostly used in computers and communication systems.
 
 - **b.** *In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?*
-  the most common real-world examples of analog signals include; temperature, sound, and light intensity. analog signals can vary the temp changes, the sound and volume changes as well as the brightness change that smoothly varies over time. the two states of digital signals, however, are on (1) which represents a high voltage/ active state. Finally the second state is off (0) which represents a low voltage or an inactive state.
+  
+The most common real-world examples of analog signals include; temperature, sound, and light intensity. analog signals can vary the temp changes, the sound and volume changes as well as the brightness change that smoothly varies over time. the two states of digital signals, however, are on (1) which represents a high voltage/ active state. Finally the second state is off (0) which represents a low voltage or an inactive state.
 
 - **c.** *What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?*
+
 Moving the potentiometer did not affect the serial monitor's refresh rate, as this rate is determined by the speed at which the microcontroller executes the code. Adjusting the potentiometer only changed the reported value, not the frequency at which it was displayed.
 
 **Q3** 
 - *Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?*
+
  The LED switches off/on after the light is blocked or unblocked. The reason for the slight delay occurs due to the code running the main loop a set number of times a second. Although the LED responded quickly there was still a brief bit of lag.
 
 **Q4** 
 - *Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.*
- Depending on which way you turn the potentiometer, as you increase the LED's brightness you increase the width of the PWM signal. This is due to the code taking the resistance outputted by the potentiometer and converting it to a percentage so that it can chart it to the duty cycle of the PWM wave. what we see is the time-averaged brightness of the LED, which in turn, corresponds to the encoded resistance percentage from the potentiometer.
+ 
+Depending on which way you turn the potentiometer, as you increase the LED's brightness you increase the width of the PWM signal. This is due to the code taking the resistance outputted by the potentiometer and converting it to a percentage so that it can chart it to the duty cycle of the PWM wave. what we see is the time-averaged brightness of the LED, which in turn, corresponds to the encoded resistance percentage from the potentiometer.
 
 # Conclusion
-Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
+The goal of this lab was to explore different ways to interact with the microcontroller which is located on our RedBoards found from the sparkfun's kit. We examined how the digital pins function as outputs and how the analog pins can read sensor values. we also came across the PWM pins and how they operated. we also learned how to use the Arduino IDE software and make use of the Arduino Uno.
 
-In summary, this lab was used to compare real measurements to the mathematical expected values of multiple components we will be using this semester. We had to test multiple resistors and capacitors, and compare their real values to the expected values and see if they fell in the range of tolerance, in which around 50% of the resistors and capacitors we tested did. For the D.C. power supply readings, we were checking to see if the power that was being supplied to the system was the same amount the DMM was reading. In our findings, the D.C. Power Supply and DMM were reading very similar numbers, and the values were able to be accepted. For the last section of the lab, we were testing multiple methods of reading an oscilloscope, using user measurements and also measurements directly from the oscilloscope and the DMM. In our findings, the values between all four of the methods were similar, but the best method in our opinion was the measurement option on the oscilloscope and the DMM (even though the DMM read the voltage in RMS). These options knocked out user error as much as possible compared to the other methods. For the last question that mentions changing the amplitude and frequency to see how they affect the wave, the two properties are inversely related. Increasing amplitude makes the peaks of the sine wave larger and increasing the frequency makes the period shorter.  
+We learned that digital pins can serve as both inputs and outputs, depending on how they are programmed. In this lab, we primarily used them as inputs, while all outputs were handled as analog signals, which were ready by the analog pins. Once we understood how to manage digital outputs and analog inputs in the Arduino IDE, we wrote programs that measured the resistance of either a potentiometer or a photoresistor. The resistance values were then used to control an LED through digital outputs.
 
-This lab does a very good job of teaching us the importance of measuring the real resistance, capacitance, voltage, and other values of electrical components. This lab shows that the values that are expected are not always the values that are being put out. In addition, this lab  teaches us multiple ways to measure amplitude and frequency, and will be a good tool going forward to be able to estimate and then check our estimates.  
+Lastly, we explored PWM (Pulse Width Modulation) as a key bridge between digital and analog signals. By measuring how long a signal remains "High," we can approximate an analog output by averaging the signal over time. We applied this concept by using the potentiometer's resistance as an input to adjust the duty cycle of PWM signal, which controlled and LED's brightness. This demonstrated that while PWM is a digital signal, it can effectively simulate analog behavior to create varying level of brightness.

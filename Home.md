@@ -4,7 +4,7 @@
 Submitted: 2/3/2025
 
 # Summary
- The purpose of this lab was to work with the RedBoard from the SparkFun kit alongside the Arduino Uno while utilizing basic Arduino IDE code. This involved constructing simple circuits, such as an LED circuit that used the Blink code to make a physical LED flash. Additionally, a potentiometer was incorporated, allowing the Serial Monitor in Arduino to read analog input and control the LED's blink rate. Finally, the potentiometer was replaced with a photoresistor, enabling the LED to turn on in low light conditions. By combining the Blink and Analog Read codes, the circuit was modified so that the LED blinks faster in the brighter environments and turns off when it gets darker. We used an O-scope to observe how the actual signal is being affected.
+ The purpose of this lab was to work with Microcontrollers. the one used in this lab was from the Arduino Uno and we utilized basic Arduino IDE code. This involved constructing simple circuits, such as an LED circuit that used the Blink code to make a physical LED flash. Additionally, a potentiometer was incorporated, allowing the Serial Monitor in Arduino to read analog input and control the LED's blink rate. Finally, the potentiometer was replaced with a photoresistor, enabling the LED to turn on in low light conditions. By combining the Blink and Analog Read codes, the circuit was modified so that the LED blinks faster in the brighter environments and turns off when it gets darker. We used an O-scope to observe how the actual signal is being affected.
 
 # Materials
 List materials used in the lab (not the testing equipment, but that used to build the lab project)
@@ -85,9 +85,20 @@ Caption: Table four shows the four different ways to find the amplitude and freq
 
 # Discussion
 **Q1** 
-- a. Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
-- b. this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
-**Q2
+- a. What is the value of your delay now?
+-- Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
+
+- b. What field may this "persistence of vision" play a greater role in?
+-- this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
+**Q2**
+-a. What is the difference between analog and a digital signal
+-- The true difference between the two is that analog is an infinite number of values within a range and is great for real world processes such as temperature, sound and light. meanwhile digital signals are discrete, meaning they represent information using finite sets of values such as 0s and 1s. Digital signals are mostly used in computers and communication systems.
+
+-b. In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?
+-- the most common real-world examples of analog signals include; temperature, sound, and light intensity. analog signals can vary the temp changes, the sound and volume changes as well as the brightness change that smoothly varies over time. the two states of digital signals, however, are on (1) which represents a high voltage/ active state. Finally the second state is off (0) which represents a low voltage or an inactive state.
+
+-c. What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?
+-- Moving the potentiometer did not affect the serial monitor's refresh rate, as this rate is determined by the speed at which the microcontroller executes the code. Adjusting the potentiometer only changed the reported value, not the frequency at which it was displayed.
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
 

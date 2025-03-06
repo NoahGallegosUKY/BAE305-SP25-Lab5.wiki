@@ -243,7 +243,27 @@ These modifications turned on the LED in line 1, then waited for a specific time
 
 Part 3 (steps 8-11)
 
-This program 
+This program controls the LED based on the output from the photoresistor. In order to get readings, you must block the photoresistor with dark objects, we chose to use our black phone case to get the minimum and maximum readings. The min and max readings were 198 and 498. The source code was from the Arduino website and can be found at the same page as the code in Part 2 above. The portion of the code we added ourselves was: 
+
+  if(sensorValue < 400){
+  digitalWrite(LED_BUILTIN, HIGH);//run if true
+}
+else{ 
+digitalWrite(LED_BUILTIN, LOW);//run if false
+}
+
+These code lines turn on the LED when the photoresistor is blocked by the case and reads a low value, and turns the LED off when there is nothing blocking the photoresistor. The hardest part in this code to figure out was what value to use in the if statement in order to turn the LED on only when the photoresistor was actually being blocked. 
+
+Part 4 (steps 11-13)
+
+The program from this part dimmed or brightened the LED using Pulse Width Modulation and was based on the input read from the potentiometer. We used the same source code from part 2 and part 3, but added a few lines that took the value from the potentiometer and used that integer to dim or brighten the LED. The code we wrote ourselves is below: 
+
+  int mappedValue = map(sensorValue, 0, 1023, 0, 250); 
+  analogWrite(9, mappedValue); 
+
+This code stores an integer that is the sensor value, and shortens this voltage value from the scale of 0-1023 to a scale of 0-250, which is easier for the program to read. Then, we use the mappedValue integer and use that voltage value for the output to pin 9 which is the LED with PWM, and this dims or brightens the LED based on the voltage value that is stored based on turning the potentiometer. The hardest part of this code was integrating the code with the code from part 2 to make it all work. 
+
+We also had to connect the circuit to the oscilloscope and turn the knob. When turning the knob of the potentiometer, we noticed that the brightness of the LED increased, and also the PWM width on the oscilloscope increases. 
 
 
 
@@ -286,3 +306,5 @@ The goal of this lab was to explore different ways to interact with the microcon
 We learned that digital pins can serve as both inputs and outputs, depending on how they are programmed. In this lab, we primarily used them as inputs, while all outputs were handled as analog signals, which were ready by the analog pins. Once we understood how to manage digital outputs and analog inputs in the Arduino IDE, we wrote programs that measured the resistance of either a potentiometer or a photoresistor. The resistance values were then used to control an LED through digital outputs.
 
 Lastly, we explored PWM (Pulse Width Modulation) as a key bridge between digital and analog signals. By measuring how long a signal remains "High," we can approximate an analog output by averaging the signal over time. We applied this concept by using the potentiometer's resistance as an input to adjust the duty cycle of PWM signal, which controlled and LED's brightness. This demonstrated that while PWM is a digital signal, it can effectively simulate analog behavior to create varying level of brightness.
+
+This lab does a very good job of introducing us to analog and digital signals and the bridge between them. It also allows us to do some very simple code to control LEDs and how to use code to turn the LED off and on based on values being read from a photoresistor or values from a potentiometer. 

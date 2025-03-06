@@ -84,7 +84,10 @@ Caption: Table four shows the four different ways to find the amplitude and freq
 
 
 # Discussion
-
+**Q1** 
+- a. Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
+- b. this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
+**Q2
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
 

@@ -1,7 +1,7 @@
 # Laboratory Report for Lab 5 of BAE305 Spring 2024
 # Lab 5 – The Brain: Microcontrollers
 * By: Noah Gallegos, Kyler Kromer
-Submitted: 2/3/2025
+Submitted: 3/5/2025
 
 # Summary
  The purpose of this lab was to work with Microcontrollers. the one used in this lab was from the Arduino Uno and we utilized basic Arduino IDE code. This involved constructing simple circuits, such as an LED circuit that used the Blink code to make a physical LED flash. Additionally, a potentiometer was incorporated, allowing the Serial Monitor in Arduino to read analog input and control the LED's blink rate. Finally, the potentiometer was replaced with a photoresistor, enabling the LED to turn on in low light conditions. By combining the Blink and Analog Read codes, the circuit was modified so that the LED blinks faster in the brighter environments and turns off when it gets darker. We used an O-scope to observe how the actual signal is being affected.

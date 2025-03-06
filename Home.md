@@ -85,26 +85,28 @@ Caption: Table four shows the four different ways to find the amplitude and freq
 
 # Discussion
 **Q1** 
-- **a.** What is the value of your delay now?
+- **a.** *What is the value of your delay now?*
  - Changing our delay time we managed to get a rapid blink that seemed to be illuminated at 13ms.
 
-- **b.** What field may this "persistence of vision" play a greater role in?
+- **b.** *What field may this "persistence of vision" play a greater role in?*
  - this "POV" has a greater role in film and animation as they rely on this POV to create an illusion of smooth motion by displaying many images (frames per second) in a quick succession.
 
 **Q2**
--**a.** What is the difference between analog and a digital signal
+-**a.** *What is the difference between analog and a digital signal*
  - The true difference between the two is that analog is an infinite number of values within a range and is great for real world processes such as temperature, sound and light. meanwhile digital signals are discrete, meaning they represent information using finite sets of values such as 0s and 1s. Digital signals are mostly used in computers and communication systems.
 
--**b**. In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?
+-**b.** *In your lab report, list a few examples of real-world examples that can be described by an analog signal. Likewise, what are the two states which can be conveyed by a digital signal?*
  - the most common real-world examples of analog signals include; temperature, sound, and light intensity. analog signals can vary the temp changes, the sound and volume changes as well as the brightness change that smoothly varies over time. the two states of digital signals, however, are on (1) which represents a high voltage/ active state. Finally the second state is off (0) which represents a low voltage or an inactive state.
 
--c. What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?
+-**c.** *What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?*
 -- Moving the potentiometer did not affect the serial monitor's refresh rate, as this rate is determined by the speed at which the microcontroller executes the code. Adjusting the potentiometer only changed the reported value, not the frequency at which it was displayed.
 
-**Q3** Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?
+**Q3** 
+- *Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light, does the LED turn off immediately? Why?*
  - The LED switches off/on after the light is blocked or unblocked. The reason for the slight delay occurs due to the code running the main loop a set number of times a second. Although the LED responded quickly there was still a brief bit of lag.
 
-**Q4** Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.
+**Q4** 
+- *Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer.*
  - Depending on which way you turn the potentiometer, as you increase the LED's brightness you increase the width of the PWM signal. This is due to the code taking the resistance outputted by the potentiometer and converting it to a percentage so that it can chart it to the duty cycle of the PWM wave. what we see is the time-averaged brightness of the LED, which in turn, corresponds to the encoded resistance percentage from the potentiometer.
 
 # Conclusion

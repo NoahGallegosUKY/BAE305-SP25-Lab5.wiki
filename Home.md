@@ -8,78 +8,242 @@ Submitted: 2/3/2025
 
 # Materials
 List materials used in the lab (not the testing equipment, but that used to build the lab project)
-4 Resistors, 4 Capacitors
+330 Ohm resistor, RedBoard, Photoresistor, LED, 10K Ohm potentiometer, momentary button, 10k Ohm resistor.
 
 # Assembly Procedures
 Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
 You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
 
 
-1. The first step of lab was to measure the real resistance of the four resistors using the DMM. Below is a picture of measuring the resistance of a resistor:
-![image](https://github.com/user-attachments/assets/58a6befb-62f2-4bf3-8204-d12cfdfd0ad3)
+1. The first step of lab is to screw the RedBoard onto the breadboard base. A picture below shows this setup. 
 
-Caption: Photo of the reading of the resistance of a resistor using DMM
+<img width="565" alt="image" src="https://github.com/user-attachments/assets/f9482f0c-3b66-49a7-af73-78a53c67302c" />
+Figure 1: Shows how the RedBoard should look screwed onto the base. 
 
-2. The next portion of this lab requires being able to calculate the the expected resistance, the minimum and maximum values within the tolerance, and also finding the resistance of the cables. The expected resistance can be found by using a resistor color code chart online and reading the bands on the resistor. The resistance of the cables can be found by setting the dial to "Ohms" and touching the probes of the red and black tips together. Below is an image of the formulas needed to calculate the range with the tolerance: 
-![image](https://github.com/user-attachments/assets/170092e8-2b6c-4cea-a073-68fcd317c9fa)
-Caption: Formulas to calculate the minimum and maximum values of the range of a resistor with a given tolerance (in decimal form). 
+2. Connect the RedBoard to the computer and start the Arduino IDE on the computer by connecting a usbc cord from the RedBoard to the computer. 
+
+3. Select the board Arduino UNO (Tools>Board>Arduino Uno) and the correct COM port (Tools>Port>COM?).
+
+4. Open the blink program (File>Examples>Basics>Blink) and download it to the Arduino by having it plugged in. The code is shown and explained below: 
+
+  https://www.arduino.cc/en/Tutorial/BuiltInExamples/Blink
+*/
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(1000);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(1000);                      // wait for a second
+}
+
+The void setup initializes the chosen pin as the output for the LED. Then, the void loop runs a program that turns on the LED when the digital write is HIGH and waits a certain amount of time (delay(1000)) before turning the LED off when the digital write is LOW. 
+
+5. Connect a 330 Ohm resistor and an LED in series to pin 13 in the RedBoard. A picture below shows this connection along with a schematic for the circuit: 
+
+ <img width="565" alt="image" src="https://github.com/user-attachments/assets/be74921b-307e-406a-895d-542b9ad7f2d2" />
+
+Figure 2: The 330 Ohm resistor and LED connected in series. 
+
+<img width="407" alt="image" src="https://github.com/user-attachments/assets/4226f9c1-d9e4-4590-8327-d4ff654bc121" />
+
+Figure 3: The schematic for the Blink LED
 
 
-3. The third step of the lab involves gathering four capacitors and measuring the value of the capacitors. Make sure to use the correct settings on the DMM or an error code will show up with a loud beep. A photo of the capacitance of a capacitor being measured is below: 
-![image](https://github.com/user-attachments/assets/3fbdcfb2-d473-4c0d-bad1-d50c969567d8)
-Caption: Photo of lab member measuring the capacitance of a capacitor
+Part 2-Controlling an LED with a potentiometer 
 
-4. You will also need to calculate the expected capacitance and the range of capacitance for the four capacitors. In order to do this, you must look up a capacitor code chart and read the numbers on the capacitor that match the chart. A formula for calculating the range of the capacitance is below: 
-![image](https://github.com/user-attachments/assets/0c996b33-c8bd-4151-93e6-d1a7307e4151)
-Caption: Formula for computing minimum and maximum capacitance values within the range. 
+6. Build the circuit shown in the photo and schematic below. The variable resistance pin should be connected to A0. 
 
-5. The fifth step in this lab is to use the D.C. Power Supply and DMM to measure the output of the power supply. Make sure to plug in the D.C. Power Supply to an outlet and click the power on switch on the back. Next, using the two toggle scrolls that control the voltage and current, set the values to the desired values. For this lab, we will be using the lowest current setting (0.250A) and multiple voltages: +1.5V, +7.0V, +12.0V, 3.3/5.0V, and 12V. To connect the D.C. Power supply and the DMM, you must connect the black and red leads of the multimeter to the "COM" and "VOhm" ports and connect the leads (black to black, red to red) of the DMM to the probes from the D.C. Power Supply by using the clamps. To test the first 3 voltages (+1.5V, +7.0V, and +12.0V) you must have the red and black leads of the D.C. Power Supply plugged into the DC supply. Then, set the current to 0.250A and the voltages to the desired values. To test the 3.3/5.0V and 12V, you must change the connections of the leads in the D.C. Power Supply to the area that says 3.3/5.0V and then next the 12.0V area. Make sure the dial of the DMM is set to voltage. A photo below shows the setup and connections: 
-![image](https://github.com/user-attachments/assets/1f8dc5cb-db57-4578-870d-ca9d50e6510c)
-Caption: Photo of the connection between the DMM and the D.C. Power Supply. 
+<img width="406" alt="image" src="https://github.com/user-attachments/assets/15afee2f-6605-44d3-8aaa-efb73f1f67e2" />
 
-6. The last portion of this lab deals with the function generator, oscilloscope, and the DMM. First, make sure to plug both the function generator and oscilloscope into the outlets and power them on with the switch. After this, using the breadboard and a 10k ohm resistor, connect the resistor to the output of the function generator and set the function generator to produce a 2kHz sine wave of maximum amplitude. Photos below show the overall connection and the function generator. Connect the D.C. Power Supply to the breadboard resistor too. First, you will need to use the cursors to make the sine wave readable. After this is complete, you will measure the amplitude and frequency using multiple methods. The first method includes counting the squares that show up on the oscilloscope to gather the total amplitude and voltage. The second method involves using the cursors. To do this, using the scroll toggles, scroll until the peak to peak line is shown, and chart that down. Then, complete this process using the horizontal scroll. The third method is using the measurement button that will give both the frequency and amplitude to be written down. This can be done by simply clicking the measurement button and recording the values.The last method is to use the DMM. In order to do this, connect the function generator leads to the power and ground on the breadboard, then connect the leads of the oscilloscope to the circuit along with the leads of the DMM to the circuit. The DMM dial must be set to voltage and AC in order to read the RMS value. A photo below shows the correct layout. 
-![image](https://github.com/user-attachments/assets/f5c3a31b-3fff-494b-9a12-52c3a9aaf7c4)
-Caption: Photo showing the connections between the function generator, breadboard, DMM, and oscilloscope. 
+Figure 4: Schematic for the Part 2-Controlling an LED with a potentiometer. NOTE: This potentiometer is to be added to the already made circuit from step 5. This is why the schematic only shows the potentiometer connection. 
 
-7. Test out altering the frequency and amplitude of the sine wave and chart down the results.
+<img width="619" alt="image" src="https://github.com/user-attachments/assets/619d392e-edb1-4928-8028-85b4e222596e" />
+
+Figure 5: Shows the physical build of the step 6 circuit. 
+
+
+7. Open the sample program Analog Read Serial (Examples>Basics>AnalogReadSerial) and run it on the Arduino. The code is shown below: 
+
+/*
+  AnalogReadSerial
+
+  Reads an analog input on pin 0, prints the result to the Serial Monitor.
+  Graphical representation is available using Serial Plotter (Tools > Serial Plotter menu).
+  Attach the center pin of a potentiometer to pin A0, and the outside pins to +5V and ground.
+
+  This example code is in the public domain.
+
+  https://www.arduino.cc/en/Tutorial/BuiltInExamples/AnalogReadSerial
+*/
+
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);  // delay in between reads for stability
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(sensorValue); 
+}
+
+There are no declarations in this code, the void setup initializes the output pin for the LED and the serial connection is initialized at 9600 bits per second. The void loop reads the input on the Analog pin 0 and prints out this value. Then, the digital write turns the LED on when the voltage level is HIGH and off when the voltage level is LOW. The sensor value that is printed out is what the delay time is. The sensor value can be changed when the potentiometer is moved as this is the value that is being read since the potentiometer is connected to the analog pin 0. 
+
+
+Part 3-Controlling an LED with a photoresistor
+
+8. Use the same circuit built in Part 2, except switch the potentiometer out with a photoresistor in series with a 10k Ohm resistor. Connect the 5V pin to the photoresistor, ground to the resistor, an A0 to the node between the two. A picture below shows the physical build for the circuit: 
+
+
+<img width="605" alt="image" src="https://github.com/user-attachments/assets/cba29e63-1100-480a-9e0d-ff4e1b25e615" />
+
+Figure 6: Physical Build for Part 3 and step 8. 
+
+9. Use the code shown below to run this program. 
+
+/*
+  Blink and Analog Read
+
+  This program blinks the built-in LED while reading an analog input on pin A0
+  and printing the result to the Serial Monitor.
+
+  LED blinks every second, and analog readings are printed continuously.
+
+  Based on:
+  - Blink example (public domain)
+  - AnalogReadSerial example (public domain)
+*/
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT); // initialize built-in LED as an output
+  Serial.begin(9600);           // initialize serial communication at 9600 baud
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  // Blink the LED
+                      // wait for half a second
+
  
+
+  // Read the analog input on A0
+  int sensorValue = analogRead(A0);
+  Serial.println(sensorValue); // Print the value to the Serial Monitor
+
+  delay(1); // Short delay for stability in analog readings
+
+  if(sensorValue < 400){
+  digitalWrite(LED_BUILTIN, HIGH);//run if true
+}
+else{ 
+digitalWrite(LED_BUILTIN, LOW);//run if false
+}
+
+}
+
+In this code, there are no variables declared. The void setup initializes the LED as the output and the serial connection at 9600 baud. The void loop stores the integer of the photoresistor value, and then prints out that value. There is then a slight delay before anything happens (this is technically not needed). Then, if the value from the photoresistor is less than 400, the LED turns on, otherwise the LED stays off. 
+
+10. Place different objects in front of the photoresistor in order to find the minimum and maximum values this circuit can detect. 
+
+Part 4- LED dimmer using PWM 
+
+11. Use the circuit from part 2 with the potentiometer. For this part, you have to connect the LED to a pin that is PWM capable. We chose to connect the LED to pin 9 as it has PWM capabilities. The picture below shows the physical build of the circuit for part 4. 
+
+<img width="599" alt="image" src="https://github.com/user-attachments/assets/73fb1f07-9ded-4f82-9348-b215a7b8f537" />
+
+Figure 7: Shows the physical build for Part 4. 
+
+12. Use the code below to run the program which will change the brightness of the LED: 
+
+/*
+  AnalogReadSerial
+
+  Reads an analog input on pin 0, prints the result to the Serial Monitor.
+  Graphical representation is available using Serial Plotter (Tools > Serial Plotter menu).
+  Attach the center pin of a potentiometer to pin A0, and the outside pins to +5V and ground.
+
+  This example code is in the public domain.
+
+  https://www.arduino.cc/en/Tutorial/BuiltInExamples/AnalogReadSerial
+*/
+
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);  // delay in between reads for stability
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(sensorValue); 
+  int mappedValue = map(sensorValue, 0, 1023, 0, 250); 
+  analogWrite(9, mappedValue); 
+}
+
+
+In this code, the declarations are none. The void setup initializes the LED as an output and initializes the serial connection at 9600 baud. The void loop reads the sensorValue from the pin 0, then prints out this value. There is then a 1 ms delay. Next, the LED is turned on and there is a delay before the LED is turned off. Next, the int mappedValue is the voltage from the potentiometer and then this value is used as the output for the LED with the analogWrite line. This allows the LED to become brighter or dimmer. 
+
+13. Connect the oscilloscope to the LED pin and turn the knob off the potentiometer and see what happens to the signal on the o-scope and the LED brightness. 
+
+
 # Test Equipment
-1. Fluke 87 V DMM
-2. Oscilloscope Tektronix TS2012
-3. Function Generator
-4. Power Supply
+1. Oscilloscope Tektronix TS2012
+2. Computer to run Arduino 
 
-# Test Procedures
-Procedure Step 1. To measure the real resistance of each resistor using the DMM, we had to connect the black lead to the "COM" port and the red lead to the "VOhm" port that is directly to the right of the "COM" port. We then selected the "Ohms" setting for the multimeter dial. Then, we placed the leads on each end of the resistor to read the resistance.
 
-Procedure Step 3: To measure the real capacitance of the capacitors, we will use the DMM. First, connect the black and red leads of DMM to the "COM" and "VOhms" output plugs. Then, set the multimeter dial to the ohms setting and press the yellow button located above the dial, this will display the capacitance in Farads. Lastly, touch the two leads to the legs of the capacitor and note the value on the multimeter.
-
-Procedure Step 5: In order to measure the voltage output from the D.C. Power Supply using the DMM, use the two toggle scrolls that control the voltage and current, set the values to the desired values. For this lab, we will be using the lowest current setting (0.250A) and multiple voltages: +1.5V, +7.0V, +12.0V, 3.3/5.0V, and 12V. To connect the D.C. Power supply and the DMM, you must connect the black and red leads of the multimeter to the "COM" and "VOhm" ports and connect the leads (black to black, red to red) of the DMM to the probes from the D.C. Power Supply by using the clamps. To test the first 3 voltages (+1.5V, +7.0V, and +12.0V) you must have the red and black leads of the D.C. Power Supply plugged into the DC supply. Then, set the current to 0.250A and the voltages to the desired values. To test the 3.3/5.0V and 12V, you must change the connections of the leads in the D.C. Power Supply to the area that says 3.3/5.0V and then next the 12.0V area.
-
-Procedure Step 6: 
-First, make sure to plug both the function generator and oscilloscope into the outlets and power them on with the switch. After this, using the breadboard and a 10k ohm resistor, connect the resistor to the output of the function generator and set the function generator to produce a 2kHz sine wave of maximum amplitude. Photos below show the overall connection and the function generator. Connect the D.C. Power Supply to the breadboard resistor too. Then, using the scrolls on the oscilloscope and buttons, you will be able to use the cursor to find the amplitude and frequency of the output. For the DMM reading, the DMM dial must be set to AC voltage, and the reading will display the voltage in an RMS value. 
-  
    
 # Test Results
-The results obtained for step 1 and step 2 of this lab are in the photo of the table below: 
 
-![image](https://github.com/user-attachments/assets/5da1d38e-8a84-4706-97b3-4ad9608ca4a7)
-Caption: Table that reads the color code of resistor, expected resistance, minimum and maximum values within tolerance, measured resistance, and if the resistor was within the range or not. The resistance of the cables was found to be 0.03 Ohms. 
+Part 1 (steps 1-5): 
 
-The results obtained for the capacitance of the four resistors (results from steps 3 and 4) are in the table below: 
+This program blinked the LED and then waited a delay time before turning this LED off. There was no portion of this code that was created by us. The website where the code was gathered from was https://docs.arduino.cc/built-in-examples/basics/Blink/. The latest edition was modified by Colby Newman on 8 Sept. 2016. 
 
-![image](https://github.com/user-attachments/assets/f5629a8c-9629-4b9c-9c50-5690c72611a6)
-Caption: Table that includes the capacitor number, capacitor expected value, range of capacitance, and the measured value of the capacitor.
- 
-The results for the fifth step of the procedure that involved using the D.C. Power Supply are listed below in a table format: 
+Part 2 (steps 6-7)
 
-![image](https://github.com/user-attachments/assets/d0c8f92a-a644-46b0-a517-d197756cd028)
-Caption: Table 3 includes the current, voltage on the power supply, and the voltage read by the DMM. 
+This program allowed us to control the LED using a potentiometer. It gathered a value from the potentiometer and stored this value as an integer, and then used that value for the blinking time of the LED. The main portion of the code was found at the website https://docs.arduino.cc/built-in-examples/basics/AnalogReadSerial/. There was no name for credit. The portion we added was the part that turned on the LED and added the delay value based on the integer. This snippet is shown below: 
 
-The results for the sixth step of the procedure that involved the oscilloscope and function generator are listed below in the table:
- 
-![image](https://github.com/user-attachments/assets/079b0fbd-25cf-4a46-bd19-c2499865e8c1)
-Caption: Table four shows the four different ways to find the amplitude and frequency of the function generator output, using multiple methods. The DMM reads the output voltage in RMS. The formula for RMS voltage is RMS = Vpeak/sqrt(2). 
+digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(sensorValue); 
+
+These modifications turned on the LED in line 1, then waited for a specific time read from the potentiometer, then turned off the LED. 
+
+Part 3 (steps 8-11)
+
+This program 
 
 
 

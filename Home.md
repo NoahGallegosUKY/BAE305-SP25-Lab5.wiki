@@ -4,7 +4,7 @@
 Submitted: 2/3/2025
 
 # Summary
- 
+ The purpose of this lab was to work with the RedBoard from the SparkFun kit alongside the Arduino Uno while utilizing basic Arduino IDE code. This involved constructing simple circuits, such as an LED circuit that used the Blink code to make a physical LED flash. Additionally, a potentiometer was incorporated, allowing the Serial Monitor in Arduino to read analog input and control the LED's blink rate. Finally, the potentiometer was replaced with a photoresistor, enabling the LED to turn on in low light conditions. By combining the Blink and Analog Read codes, the circuit was modified so that the LED blinks faster in the brighter environments and turns off when it gets darker. We used an O-scope to observe how the actual signal is being affected.
 
 # Materials
 List materials used in the lab (not the testing equipment, but that used to build the lab project)
